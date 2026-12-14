@@ -23,10 +23,28 @@ export LDFLAGS="-L/opt/homebrew/opt/libffi/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/libffi/include"
 
 # For Jekyll
-alias js1="bundle exec jekyll serve -w --port 4001" # This alias and below are for Jekyll 3.
-alias js2="bundle exec jekyll serve -w --port 4002"
-alias js3="bundle exec jekyll serve -w --port 4003"
-alias js4="bundle exec jekyll serve -w --port 4004"
+# alias js1="bundle exec jekyll serve -w --port 4001" # This alias and below are for Jekyll 3.
+# alias js2="bundle exec jekyll serve -w --port 4002"
+# alias js3="bundle exec jekyll serve -w --port 4003"
+# alias js4="bundle exec jekyll serve -w --port 4004"
+
+# Tag-aware local Jekyll servers (built by Grok, added by RTH on 12/14/2026)
+js1() {
+  bundle exec rake build
+  bundle exec jekyll serve -w --port 4001
+}
+js2() {
+  bundle exec rake build
+  bundle exec jekyll serve -w --port 4002
+}
+js3() {
+  bundle exec rake build
+  bundle exec jekyll serve -w --port 4003
+}
+js4() {
+  bundle exec rake build
+  bundle exec jekyll serve -w --port 4004
+}
 
 alias colortest="perl ~/Code/perl/colortest.pl -w -s" # perl colortest
 alias tm="tmuxinator" # tmuxinator 'cause I keep mispelling it!
